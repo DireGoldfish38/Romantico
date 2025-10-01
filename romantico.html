@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz 1 de octubre</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Pacifico&display=swap');
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff6b81;
+      --soft:#ffd6e0;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--bg),#08101a);font-family:Montserrat,system-ui,Arial;color:#e6f0ff}
+    .card{width:92%;max-width:900px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:20px;box-shadow:0 10px 30px rgba(2,6,23,0.6);padding:28px;position:relative;overflow:hidden}
+    header{display:flex;gap:20px;align-items:center}
+    .left{flex:1}
+    h1{font-family:Pacifico,Brush Script MT,cursive;font-size:48px;margin:0 0 6px;letter-spacing:1px;color:var(--soft);text-shadow:0 6px 20px rgba(255,107,129,0.12)}
+    p.subtitle{margin:0;font-weight:600;opacity:0.9}
+    .heart-cta{display:inline-grid;place-items:center;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#ff9ab0,#ff6b81 60%);box-shadow:0 8px 28px rgba(255,107,129,0.18);margin-left:auto}
+
+    .right{width:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .phrase{margin-top:18px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    .piropo{font-size:18px;line-height:1.35;margin:0}
+    .small{font-size:13px;color:rgba(230,240,255,0.7);margin-top:8px}
+
+    /* floating hearts */
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .heart{position:absolute;bottom:-60px;width:40px;height:40px;transform:rotate(-45deg);opacity:0.9}
+    .heart:before,.heart:after{content:'';position:absolute;width:40px;height:40px;border-radius:50%;background:var(--accent)}
+    .heart:before{top:-20px;left:0}
+    .heart:after{left:20px;top:0}
+
+    /* varying sizes and animation delays */
+    .h1{left:10%;animation:floatUp 8s linear infinite;opacity:0.95}
+    .h2{left:25%;width:30px;height:30px;animation:floatUp 10s linear infinite;animation-delay:1s;opacity:0.9}
+    .h3{left:45%;width:50px;height:50px;animation:floatUp 12s linear infinite;animation-delay:2s;opacity:0.85}
+    .h4{left:65%;width:36px;height:36px;animation:floatUp 9s linear infinite;animation-delay:0.6s;opacity:0.92}
+    .h5{left:80%;width:28px;height:28px;animation:floatUp 11s linear infinite;animation-delay:1.8s;opacity:0.9}
+
+    @keyframes floatUp{
+      0%{transform:translateY(0) rotate(-45deg) scale(0.9);opacity:0}
+      5%{opacity:1}
+      50%{transform:translateY(-55vh) rotate(0deg) scale(1)}
+      100%{transform:translateY(-120vh) rotate(20deg) scale(0.8);opacity:0}
+    }
+
+    /* heart beat animation */
+    .beat{display:inline-block;transform-origin:center center;animation:heartbeat 1s infinite}
+    @keyframes heartbeat{
+      0%{transform:scale(1)}
+      25%{transform:scale(1.15)}
+      40%{transform:scale(0.95)}
+      60%{transform:scale(1.08)}
+      100%{transform:scale(1)}
+    }
+
+    /* footer */
+    .actions{display:flex;gap:12px;margin-top:18px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.09);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.fill{background:linear-gradient(90deg,#ff8aa6,#ff6b81);color:#08101a;border:0}
+    .credit{position:absolute;right:14px;bottom:10px;font-size:12px;color:rgba(230,240,255,0.5)}
+
+    @media (max-width:720px){header{flex-direction:column;align-items:flex-start}.right{width:100%;margin-top:14px}h1{font-size:40px}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="hearts" aria-hidden="true">
+      <div class="heart h1"></div>
+      <div class="heart h2"></div>
+      <div class="heart h3"></div>
+      <div class="heart h4"></div>
+      <div class="heart h5"></div>
+    </div>
+
+    <header>
+      <div class="left">
+        <h1>Feliz 1 de octubre <span style="font-size:20px;display:inline-block;margin-left:8px">💫</span></h1>
+        <p class="subtitle">Para la chica que hace latir mi corazón — hoy y siempre.</p>
+
+        <div class="phrase">
+          <p class="piropo">Si tus ojos fueran música, mi corazón sería una orquesta que no deja de tocar tu nombre.</p>
+          <p class="small"><strong class="beat">tú aceleras mi mundo</strong>.</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn fill" onclick="toggleBeat()">Encender latido</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="heart-cta">
+          <div style="width:46px;height:46px;transform:translateY(-4px);">
+            <svg viewBox="0 0 24 24" width="46" height="46" fill="white" aria-hidden>
+              <path d="M12 21s-7.5-4.35-9.5-7.13C-0.2 8.86 3.3 3 8.5 3c2.7 0 4 1.6 4.5 2.2C13.5 4.6 14.8 3 17.5 3 22.7 3 26.2 8.86 21.5 13.87 19.5 16.65 12 21 12 21z"></path>
+            </svg>
+          </div>
+        </div>
+        <div style="height:14px"></div>
+        <div style="text-align:center">
+          <div style="font-weight:700;font-size:15px">Para ti</div>
+          <div class="small">Con todo mi cariño en este día.</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="credit">Hecho con cariño ❤️</div>
+  </div>
+
+  <script>
+    const beatElements = document.querySelectorAll('.beat');
+    let beating = true;
+    function toggleBeat(){
+      beating = !beating;
+      beatElements.forEach(el=> el.style.animationPlayState = beating? 'running' : 'paused');
+      document.querySelector('.btn.fill').textContent = beating? 'Apagar latido' : 'Encender latido';
+    }
+
+    // download the current page as an HTML file
+    function downloadHTML(){
+      const doc = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([doc],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'feliz-1-de-octubre.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // pause the beat animation initially so "Encender" reflects current state
+    beatElements.forEach(el=> el.style.animationPlayState = 'paused');
+    document.querySelector('.btn.fill').textContent = 'Encender latido';
+  </script>
+</body>
+</html>
